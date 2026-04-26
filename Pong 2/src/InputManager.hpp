@@ -27,15 +27,15 @@ public:
     }
 
     void InitDefaultBindings() {
-        // Movimento Vertical (Pong Clássico)
+        // Vertical movement (Classic Pong)
         MapKey(InputAction::MoveUp, KEY_W);
         MapKey(InputAction::MoveDown, KEY_S);
 
-        // MOVIMENTO HORIZONTAL (Modo Breakout) - FALTAVAM ESTAS DUAS LINHAS:
+        // Horizontal movement (Breakout mode) - these two bindings were missing:
         MapKey(InputAction::MoveLeft, KEY_A);
         MapKey(InputAction::MoveRight, KEY_D);
 
-        // Mira Tática (No seu código estão nas setas)
+        // Tactical aim (in your code they're on the arrow keys)
         MapKey(InputAction::AimUp, KEY_UP);
         MapKey(InputAction::AimDown, KEY_DOWN);
 

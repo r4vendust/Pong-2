@@ -5,14 +5,14 @@ enum class PowerUpType { StrongBall, ExtraLife, WidePaddle };
 
 struct PowerUp {
     Vector2 position;
-    Vector2 velocity; // Mudamos de 'float speed' para 'Vector2 velocity'
+    Vector2 velocity; // Changed from 'float speed' to 'Vector2 velocity'
     float radius;
     PowerUpType type;
     bool active;
 
     void Update(float dt) {
         if (active) {
-            // Agora a posição é atualizada nos dois eixos
+            // Now position is updated on both axes
             position.x += velocity.x * dt;
             position.y += velocity.y * dt;
         }

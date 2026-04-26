@@ -5,33 +5,33 @@
 class ClassicPongState : public State {
 public:
     ClassicPongState();
-    virtual ~ClassicPongState(); // Destrutor para descarregar o áudio corretamente
+	virtual ~ClassicPongState(); // Destructor to unload resources
 
     void Update(float dt) override;
     void Draw() override;
 
 private:
-    // Áudio
+    // Audio
     Sound paddleHitSound;
 
-    // Física da Bola
+    // Ball Physics
     Vector2 ballPos;
     Vector2 ballVel;
     float ballRadius;
 
-    // Física dos Paddles
+    // Paddle Physics
     Rectangle leftPaddle;
     Rectangle rightPaddle;
     float paddleSpeed;
 
-    // Pontuação
+    // Score
     int leftScore;
     int rightScore;
 
-    // Constantes de Tela
+    // Screen Constants
     const float screenW = 1280.0f;
     const float screenH = 720.0f;
 
-    // Função auxiliar de desenho
+    // Helper Function for Drawing
     void DrawGradientPaddle(Rectangle rect);
 };

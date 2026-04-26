@@ -16,7 +16,7 @@ BreakoutState::BreakoutState(Difficulty diff)
     currentDifficulty = diff;
     currentStage = 1;
 
-    // Inicialização do Áudio
+    // Audio Initialization
     brickHitSound = LoadSound("assets/SFX/brick/brick_3.mp3");
     for (int i = 0; i < 4; i++) {
         soundPool[i] = LoadSoundAlias(brickHitSound);
@@ -130,7 +130,7 @@ void BreakoutState::HandleCollisions() {
     for (auto& b : bricks) {
         if (b.active && CheckCollisionCircleRec(ball.position, ball.radius, b.rect)) {
 
-            // Tocar som da pool
+            // Play the pool sound
             PlaySound(soundPool[poolIndex]);
             poolIndex = (poolIndex + 1) % 4;
 
@@ -171,7 +171,7 @@ void BreakoutState::HandleCollisions() {
 }
 
 void BreakoutState::Draw() {
-    // 1. Desenha o Jogo (Fundo)
+    // 1. Draw the game (background)
     for (const auto& b : bricks) b.Draw();
     for (const auto& p : powerUps) if (p.active) p.Draw();
     paddle.Draw(false, false);
@@ -179,7 +179,7 @@ void BreakoutState::Draw() {
     Color ballCol = isStrongBallActive ? GOLD : WHITE;
     DrawCircleV(ball.position, ball.radius, ballCol);
 
-    // 2. HUD (Informações de tela)
+    // 2. HUD (Screen information)
     DrawText(TextFormat("SCORE: %05d", score), 40, 25, 25, RAYWHITE);
     DrawText(TextFormat("LIVES: %d", lives), (int)(VW - 150), 25, 25, (lives == 1 ? RED : GREEN));
     DrawText(TextFormat(currentDifficulty == Difficulty::Hard ? "HARD MODE" : "NORMAL MODE"), (int)(VW / 2 - 65), 25, 20, GOLD);
@@ -193,16 +193,16 @@ void BreakoutState::Draw() {
         DrawText(TextFormat("STRONG BALL: %.1fs", strongBallTimer), 40, 60, 20, GOLD);
     }
 
-    // 3. OVERLAYS (As telas de estado)
+    // 3. OVERLAYS (State screen)
 
-    // Tela de Pausa
+    // Paused Screen
     if (isPaused) {
         DrawRectangle(0, 0, (int)VW, (int)VH, Fade(BLACK, 0.6f));
         DrawText("PAUSED", (int)(VW / 2 - 80), (int)(VH / 2 - 40), 40, LIGHTGRAY);
         DrawText("Press [P] to Resume or [M] for Menu", (int)(VW / 2 - 180), (int)(VH / 2 + 20), 20, GRAY);
     }
 
-    // Tela de Game Over
+    // Game Over Screen
     if (isGameOver) {
         DrawRectangle(0, 0, (int)VW, (int)VH, Fade(BLACK, 0.8f));
         DrawText("GAME OVER", (int)(VW / 2 - 110), (int)(VH / 2 - 60), 40, RED);
@@ -211,7 +211,7 @@ void BreakoutState::Draw() {
         DrawText("Press [M] for Menu", (int)(VW / 2 - 90), (int)(VH / 2 + 90), 20, GRAY);
     }
 
-    // TELA DE VITÓRIA (O que estava faltando!)
+    // VICTORY SCREEN
     if (isLevelCleared) {
         DrawRectangle(0, 0, (int)VW, (int)VH, Fade(DARKBLUE, 0.8f));
         DrawText("LEVEL CLEARED!", (int)(VW / 2 - 150), (int)(VH / 2 - 60), 40, GOLD);

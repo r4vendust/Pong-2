@@ -11,7 +11,7 @@ enum class Difficulty { Normal, Hard };
 class BreakoutState : public State {
 public:
     BreakoutState(Difficulty diff = Difficulty::Normal);
-    virtual ~BreakoutState(); // Destrutor virtual para segurança de memória
+    virtual ~BreakoutState(); // Virtual destructor for memory safety
 
     void Update(float dt) override;
     void Draw() override;
@@ -22,7 +22,7 @@ private:
     void HandleCollisions();
     void SpawnPowerUp(Vector2 pos);
 
-    // Membros do Jogo
+    // Game Members
     TacticPaddle paddle;
     Ball ball;
     std::vector<Brick> bricks;
@@ -38,7 +38,7 @@ private:
     bool isBallAttached;
     Difficulty currentDifficulty;
 
-    // Membros de Áudio (Declarados apenas UMA vez)
+    // Audio Members (Declared only once)
     Sound brickHitSound;
     Sound soundPool[4];
     int poolIndex;
